@@ -10,7 +10,7 @@ import {
   type DraggableStateSnapshot,
 } from "@hello-pangea/dnd";
 import { Trash2, FileText, GripVertical } from "lucide-react";
-import * as pdfjs from "pdfjs-dist";
+import { loadPdfjs } from "../../src/utils";
 import type { PDFDocumentProxy, PageViewport, RenderTask } from "pdfjs-dist";
 import { useFileStore } from "../../src/file-store";
 import { setField } from "../../src/store";
@@ -51,6 +51,7 @@ async function renderPDFPage(
   errors: _,
   password?: string,
 ): Promise<string> {
+  const pdfjs = await loadPdfjs();
   const fileUrl = URL.createObjectURL(file);
 
   try {
@@ -107,6 +108,7 @@ async function getPDFPageCount(
   errors: _,
   password?: string,
 ): Promise<number> {
+  const pdfjs = await loadPdfjs();
   const fileUrl = URL.createObjectURL(file);
 
   try {
